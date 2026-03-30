@@ -1,0 +1,80 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: var(--space-lg);
+}
+
+.loading-orb {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.orb-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+
+.orb-ring-1 {
+  border-top-color: var(--accent-blue);
+  animation: spin 1.2s linear infinite;
+}
+
+.orb-ring-2 {
+  inset: 6px;
+  border-right-color: var(--accent-purple);
+  animation: spin 1.8s linear infinite reverse;
+}
+
+.orb-ring-3 {
+  inset: 12px;
+  border-bottom-color: var(--accent-cyan);
+  animation: spin 2.4s linear infinite;
+}
+
+.orb-core {
+  position: absolute;
+  inset: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.orb-core svg {
+  width: 28px;
+  height: 28px;
+}
+
+.loading-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.loading-dots span {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-blue);
+  border-radius: 50%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}

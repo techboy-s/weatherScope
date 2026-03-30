@@ -1,0 +1,36 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+.geo-warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background: rgba(245, 158, 11, 0.08);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.15);
+  color: var(--accent-amber);
+  font-size: 0.82rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.geo-warning svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .geo-warning {
+    padding: var(--space-sm) var(--space-md);
+    font-size: 0.75rem;
+  }
+}

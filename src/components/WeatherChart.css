@@ -1,0 +1,117 @@
+.weather-chart {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  animation: slideUp 0.5s ease-out backwards;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.chart-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.chart-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.zoom-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zoom-btn:hover:not(:disabled) {
+  background: var(--accent-blue);
+  color: white;
+  border-color: var(--accent-blue);
+}
+
+.zoom-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.chart-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chart-container::-webkit-scrollbar {
+  height: 4px;
+}
+
+/* Tooltip Styling */
+.chart-tooltip {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.chart-tooltip-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.chart-tooltip-item {
+  font-size: 0.82rem;
+  margin: 3px 0;
+}
+
+/* Recharts overrides */
+.recharts-brush-slide {
+  fill: rgba(59, 130, 246, 0.15);
+  stroke: rgba(59, 130, 246, 0.3);
+}
+
+.recharts-brush-traveller rect {
+  fill: var(--accent-blue);
+  rx: 3;
+}
+
+.recharts-legend-item-text {
+  color: var(--text-secondary) !important;
+}
+
+@media (max-width: 640px) {
+  .weather-chart {
+    padding: var(--space-md);
+  }
+  .chart-container {
+    /* Mobile scrolling without breaking parent container */
+    width: 100%;
+    overflow-x: auto;
+  }
+  .chart-inner {
+    /* Allows inner chart to scroll horizontally on small screens */
+    min-width: 600px; 
+  }
+  .chart-title {
+    font-size: 0.9rem;
+  }
+}
